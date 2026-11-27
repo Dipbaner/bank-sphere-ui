@@ -1,29 +1,33 @@
 import { Link } from 'react-router-dom'
+import BankSphereLogo from '../components/BankSphereLogo'
 
 const portals = [
   {
-    role: 'Customer',
+    role: 'Personal banking',
+    tag: 'PERSONAL BANKING',
     path: '/preview/customer',
     icon: 'CU',
     tone: 'blue',
-    description: 'Explore personal accounts, transfers, beneficiaries, transaction history, and statements.',
-    features: ['Account overview', 'Send a demo transfer', 'Manage beneficiaries', 'Export activity'],
+    description: 'Manage your accounts, payments, beneficiaries, and statements in one place.',
+    features: ['View account balances', 'Make a payment', 'Manage beneficiaries', 'Download statements'],
   },
   {
-    role: 'Employee',
+    role: 'Employee services',
+    tag: 'EMPLOYEE ACCESS',
     path: '/preview/employee',
     icon: 'EM',
     tone: 'green',
-    description: 'Preview customer support and day-to-day bank operations.',
-    features: ['Customer search', 'KYC review queue', 'Transaction monitoring', 'Service requests'],
+    description: 'Support customers and manage day-to-day banking requests.',
+    features: ['Find customer accounts', 'Review applications', 'Monitor transactions', 'Manage service requests'],
   },
   {
-    role: 'Administrator',
+    role: 'Bank administration',
+    tag: 'ADMINISTRATION',
     path: '/preview/admin',
     icon: 'AD',
     tone: 'violet',
-    description: 'Preview system-wide oversight, user administration, and bank activity.',
-    features: ['Analytics overview', 'User and account controls', 'Audit trail', 'System settings'],
+    description: 'Oversee user access, account operations, and bank-wide activity.',
+    features: ['Review bank activity', 'Manage users and accounts', 'Review audit history', 'Set operating policies'],
   },
 ]
 
@@ -31,27 +35,30 @@ export default function PreviewHome() {
   return (
     <main className="preview-home">
       <header className="preview-home-header">
-        <Link className="preview-home-brand" to="/"><span className="portal-brand-mark">B</span>Bank<span>Sphere</span></Link>
-        <div><span className="preview-home-status"><i /> Frontend preview</span><Link className="preview-login-link" to="/login">Sign in</Link></div>
+        <Link className="preview-home-brand" to="/"><BankSphereLogo /></Link>
+        <Link className="preview-login-link" to="/login">Sign in</Link>
       </header>
       <section className="preview-home-hero">
-        <p className="portal-eyebrow">BANKSPHERE · BANKING, REIMAGINED</p>
-        <h1>Explore the BankSphere experience</h1>
-        <p>Choose a portal to explore the frontend. These previews work without a backend or account.</p>
+        <p className="portal-eyebrow">BANKSPHERE · PERSONAL FINANCES, CLEARLY MANAGED</p>
+        <h1>Your banking, in one place.</h1>
+        <p>Manage everyday finances, payments, and account details from one place.</p>
+        <div className="preview-home-hero-art" aria-hidden="true">
+          <BankSphereLogo markOnly />
+        </div>
       </section>
-      <section className="preview-role-grid" aria-label="Available demo portals">
+      <section className="preview-role-grid" aria-label="Banking services">
         {portals.map((portal) => (
           <article className="preview-role-card" key={portal.role}>
             <div className={`preview-role-icon ${portal.tone}`}>{portal.icon}</div>
-            <span className="preview-role-tag">DEMO PORTAL</span>
+            <span className="preview-role-tag">{portal.tag}</span>
             <h2>{portal.role}</h2>
             <p>{portal.description}</p>
             <ul>{portal.features.map((feature) => <li key={feature}><span>✓</span>{feature}</li>)}</ul>
-            <Link className="portal-button portal-button-primary" to={portal.path}>Explore {portal.role.toLowerCase()} portal <span>→</span></Link>
+            <Link className="portal-button portal-button-primary" to={portal.path}>Continue <span>→</span></Link>
           </article>
         ))}
       </section>
-      <footer className="preview-home-footer">Preview mode uses sample data. No real accounts, personal information, or money are involved.</footer>
+      <footer className="preview-home-footer">Account information shown here is illustrative. Payments and account changes are simulated and do not affect real accounts.</footer>
     </main>
   )
 }

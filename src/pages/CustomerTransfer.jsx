@@ -30,11 +30,11 @@ export default function CustomerTransfer() {
       <div className="portal-page">
         <div className="portal-success-card">
           <div className="portal-success-mark">✓</div>
-          <p className="portal-eyebrow">DEMO TRANSFER COMPLETE</p>
-          <h1>Money sent successfully</h1>
+          <p className="portal-eyebrow">PAYMENT CONFIRMATION</p>
+          <h1>Transfer simulation complete</h1>
           <p className="portal-subtitle">{formatMoney(Math.abs(completed.amount))} sent to {selectedBeneficiary?.name || completed.title.replace('Payment to ', '')}.</p>
           <div className="portal-receipt"><span>Reference number</span><strong>{completed.reference}</strong><span>From account</span><strong>{completed.account}</strong></div>
-          <p className="portal-footnote">This is a demo transaction only. No money was moved.</p>
+          <p className="portal-footnote">This transfer was simulated. No money was moved.</p>
           <div className="portal-success-actions"><button className="portal-button portal-button-primary" onClick={() => { setCompleted(null); setAmount(''); setNote('') }}>Make another transfer</button><Link className="portal-button portal-button-quiet" to={customerPath('/transactions')}>View transactions</Link></div>
         </div>
       </div>
@@ -70,10 +70,10 @@ export default function CustomerTransfer() {
           </label>
           {error && <div className="portal-form-error" role="alert">{error}</div>}
           <button className="portal-button portal-button-primary portal-submit" disabled={!beneficiaries.length}>Review and send <span>→</span></button>
-          <p className="portal-form-disclaimer">Demo only. This transfer will only update the sample balance on this page.</p>
+          <p className="portal-form-disclaimer">This transfer is simulated. No funds will be moved.</p>
         </form>
         <aside className="portal-transfer-aside">
-          <div className="portal-security-card"><div className="portal-security-icon">◇</div><h3>Your money, protected</h3><p>Transfers in a real account would be secured with authentication and transaction monitoring.</p><Link to="/preview">Explore the other portals →</Link></div>
+          <div className="portal-security-card"><div className="portal-security-icon">◇</div><h3>Before you send</h3><p>Check the recipient and amount carefully. Never share your password or one-time code with anyone.</p></div>
           <div className="portal-beneficiary-prompt"><span className="portal-card-label">SAVED BENEFICIARIES</span><strong>{beneficiaries.length}</strong><p>People you can send money to.</p><Link className="portal-text-link" to={customerPath('/beneficiaries')}>Manage beneficiaries →</Link></div>
         </aside>
       </div>

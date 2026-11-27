@@ -27,7 +27,7 @@ export default function Authenticator() {
     if (!secret) return null
     try {
       return new OTPAuth.TOTP({
-        issuer: 'BankSphere', label: 'demo', algorithm: 'SHA1', digits: 6, period: 30,
+        issuer: 'BankSphere', label: 'customer', algorithm: 'SHA1', digits: 6, period: 30,
         secret: OTPAuth.Secret.fromBase32(secret.replace(/\s/g, '')),
       })
     } catch { return null }
@@ -53,9 +53,9 @@ export default function Authenticator() {
   }
 
   return (
-    <AuthCard title="In-app authenticator" subtitle="A demo of the bank app's Generate OTP screen.">
+    <AuthCard title="In-app authenticator" subtitle="Generate a one-time code from a key stored in this browser.">
       <Alert type="info">
-        Demo only: the key is stored in this browser, so it is weaker than a separate phone app.
+        This authenticator stores its key in this browser. For stronger protection, use a separate authenticator app.
       </Alert>
 
       {!secret || !totp ? (

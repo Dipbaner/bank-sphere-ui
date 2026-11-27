@@ -95,7 +95,7 @@ export default function CustomerBeneficiaries() {
           {error && <div className="portal-form-error" role="alert">{error}</div>}
           <div className="portal-form-actions"><button className="portal-button portal-button-primary" type="submit">{editingId ? 'Save changes' : 'Add beneficiary'}</button>{editingId && <button className="portal-button portal-button-quiet" type="button" onClick={resetForm}>Cancel</button>}</div>
         </form>
-        <p className="portal-form-disclaimer">Demo only. Bank-account validation and any new-beneficiary activation delay require a connected backend.</p>
+        <p className="portal-form-disclaimer">Beneficiary details must be verified before they can receive a transfer.</p>
       </section>
     </div>
   )

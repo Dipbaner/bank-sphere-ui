@@ -1,10 +1,10 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
-import { useCustomerBanking, useCustomerPath } from '../customer/useCustomerBanking'
+import { useCustomerPath } from '../customer/useCustomerBanking'
+import BankSphereLogo from './BankSphereLogo'
 
 export default function CustomerPortal({ demoMode = false, basePath = '/customer' }) {
   const { user, logout, logoutAll } = useAuth()
-  const { accounts } = useCustomerBanking()
   const navigate = useNavigate()
   const location = useLocation()
   const customerPath = useCustomerPath()
@@ -31,10 +31,9 @@ export default function CustomerPortal({ demoMode = false, basePath = '/customer
 
   return (
     <div className="portal">
-      <aside className="portal-sidebar">
+      <header className="portal-sidebar">
         <NavLink className="portal-brand" to={demoMode ? '/preview' : basePath} aria-label="BankSphere home">
-          <span className="portal-brand-mark">B</span>
-          <span>Bank<span>Sphere</span></span>
+          <BankSphereLogo />
         </NavLink>
         <div className="portal-nav-label">YOUR BANK</div>
         <nav className="portal-nav" aria-label="Customer navigation">
@@ -51,12 +50,6 @@ export default function CustomerPortal({ demoMode = false, basePath = '/customer
           ))}
         </nav>
         <div className="portal-sidebar-bottom">
-          <div className="portal-help-card">
-            <span className="portal-help-dot" />
-            <div><strong>Need a hand?</strong><span>We’re here for you</span></div>
-            <a href="mailto:support@banksphere.example" aria-label="Email BankSphere support">↗</a>
-          </div>
-          {demoMode && <NavLink className="portal-preview-link" to="/preview">← Switch demo portal</NavLink>}
           {!demoMode && <>
             <div className="portal-user">
               <div className="portal-avatar">{initials}</div>
@@ -66,25 +59,19 @@ export default function CustomerPortal({ demoMode = false, basePath = '/customer
             <button className="portal-logout-all" onClick={() => signOut(true)}>Sign out everywhere</button>
           </>}
         </div>
-      </aside>
+      </header>
 
       <div className="portal-main">
         <header className="portal-topbar">
           <div className="portal-breadcrumb">BankSphere <span>/</span> {activeLink?.label || 'Overview'}</div>
           <div className="portal-topbar-right">
-            <span className="portal-demo-badge"><span /> Demo environment</span>
-            {demoMode && <NavLink className="portal-topbar-link portal-preview-switch" to="/preview">All portals</NavLink>}
             {!demoMode && <NavLink className="portal-topbar-link" to="/change-password">Security</NavLink>}
             {!demoMode && <NavLink className="portal-topbar-link" to="/authenticator" target="_blank">Authenticator</NavLink>}
-            <div className="portal-topbar-avatar" title={user?.email || 'Demo customer'}>{initials}</div>
+            <div className="portal-topbar-avatar" title={user?.email || 'Customer account'}>{initials}</div>
           </div>
         </header>
         <main className="portal-content">
-          <div className="portal-demo-notice">
-            <strong>Demo data</strong>
-            <span>Balances and activity are sample data. Transfers update this browser session only; no real money moves.</span>
-            <span className="portal-demo-account-count">{accounts.length} accounts</span>
-          </div>
+          {demoMode && <p className="portal-data-note">Account information is illustrative. Transfers and account changes shown here do not affect real accounts.</p>}
           <Outlet />
         </main>
       </div>

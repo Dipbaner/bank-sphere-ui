@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import Alert from './Alert'
+import BankSphereLogo from './BankSphereLogo'
 
 export default function DashboardLayout({ title, children }) {
   const { user, logout, logoutAll } = useAuth()
@@ -15,7 +16,7 @@ export default function DashboardLayout({ title, children }) {
   return (
     <div className="dash">
       <header className="topbar">
-        <strong>BankSphere</strong>
+        <span className="dashboard-brand"><BankSphereLogo /></span>
         <span className="muted">{user.email} <span className="badge">{user.role}</span></span>
         <nav>
           <Link to="/change-password">Change password</Link>

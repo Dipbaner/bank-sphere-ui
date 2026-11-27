@@ -23,7 +23,7 @@ export default function CustomerStatements() {
     setError('')
     const accountName = accounts.find((account) => account.id === accountId)?.name || 'All accounts'
     downloadCsv(`banksphere-statement-${from}-to-${to}.csv`, [
-      ['BankSphere demo statement'],
+      ['BankSphere statement'],
       ['Account', accountName],
       ['Period', `${from} to ${to}`],
       [],
@@ -56,11 +56,10 @@ export default function CustomerStatements() {
         {error && <div className="portal-form-error" role="alert">{error}</div>}
       </section>
       <section className="portal-table-card">
-        <div className="portal-section-heading portal-table-heading"><div><h2>Statement preview</h2><p>{from && to ? `${formatDate(from)} – ${formatDate(to)}` : 'Select a date range'}</p></div><span className="portal-count-pill">{statement.length} entries</span></div>
+        <div className="portal-section-heading portal-table-heading"><div><h2>Account statement</h2><p>{from && to ? `${formatDate(from)} – ${formatDate(to)}` : 'Select a date range'}</p></div><span className="portal-count-pill">{statement.length} entries</span></div>
         <div className="portal-statement-summary"><div><span>Money in</span><strong className="positive">{formatMoney(statement.filter((item) => item.amount > 0).reduce((sum, item) => sum + item.amount, 0))}</strong></div><div><span>Money out</span><strong>{formatMoney(Math.abs(statement.filter((item) => item.amount < 0).reduce((sum, item) => sum + item.amount, 0)))}</strong></div><div><span>Net movement</span><strong className={net >= 0 ? 'positive' : 'negative'}>{net >= 0 ? '+' : '−'}{formatMoney(Math.abs(net))}</strong></div></div>
         {statement.length ? <div className="portal-table-wrap"><table className="portal-table"><thead><tr><th>DATE</th><th>DESCRIPTION</th><th>REFERENCE</th><th className="align-right">DEBIT</th><th className="align-right">CREDIT</th></tr></thead><tbody>{statement.map((transaction) => <tr key={transaction.id}><td>{formatDate(transaction.date, { day: 'numeric', month: 'short', year: 'numeric' })}</td><td><strong>{transaction.title}</strong><small className="portal-cell-secondary">{transaction.category}</small></td><td className="portal-reference">{transaction.reference}</td><td className="align-right">{transaction.amount < 0 ? formatMoney(Math.abs(transaction.amount)) : '—'}</td><td className="align-right positive">{transaction.amount > 0 ? formatMoney(transaction.amount) : '—'}</td></tr>)}</tbody></table></div> : <div className="portal-empty-state"><span>▤</span><h2>No activity in this period</h2><p>Try a different date range or account.</p></div>}
       </section>
-      <p className="portal-footnote">This preview and CSV are generated from sample data. PDF statements will be available after backend integration.</p>
     </div>
   )
 }

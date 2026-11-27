@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import BankSphereLogo from '../components/BankSphereLogo'
 import { downloadCsv } from '../customer/customerUtils'
 
 const employeeSections = [
@@ -77,9 +78,9 @@ const initialEmployeeRequests = [
 
 const initialNotifications = [
   { id: 'NTF-104', title: 'KYC submission awaiting review', detail: 'Priya Sharma submitted identity documents for verification.', time: '10:18 AM', category: 'KYC', read: false },
-  { id: 'NTF-103', title: 'High-value transfer flagged', detail: 'TXN-260618-084 was flagged by the demo risk rules.', time: '10:05 AM', category: 'Risk', read: false },
+  { id: 'NTF-103', title: 'High-value transfer flagged', detail: 'TXN-260618-084 was flagged by automated monitoring rules.', time: '10:05 AM', category: 'Risk', read: false },
   { id: 'NTF-102', title: 'Service request received', detail: 'Priya Sharma requested a residential address update.', time: '09:54 AM', category: 'Request', read: false },
-  { id: 'NTF-101', title: 'Daily operations summary', detail: 'All demo services are operational. No live systems are connected.', time: 'Yesterday', category: 'System', read: true },
+  { id: 'NTF-101', title: 'Daily operations summary', detail: 'All core services are operating within normal parameters.', time: 'Yesterday', category: 'System', read: true },
 ]
 
 function routeBase(role) {
@@ -133,7 +134,6 @@ function EmployeeBody({ section, customers, reviews, setReviews, transactions, s
           <div><span>KYC status</span><strong>{selectedCustomer[3].toLowerCase().includes('kyc') ? 'In review' : 'Verified'}</strong></div>
           <div><span>Preferred contact</span><strong>Email and in-app notifications</strong></div>
         </div>
-        <p className="preview-demo-disclaimer">Profile information is sample data for frontend preview only.</p>
       </section>}
     </>
   }
@@ -172,14 +172,13 @@ function EmployeeBody({ section, customers, reviews, setReviews, transactions, s
           <button className="preview-row-action quiet" onClick={() => setSelectedReview(null)}>Close</button>
         </div>
         <div className="preview-document-grid">
-          {review.documentNames.map((document) => <div key={document}><span>▤</span><div><strong>{document}</strong><small>Uploaded · mock document</small></div><span className="preview-status good">Received</span></div>)}
+          {review.documentNames.map((document) => <div key={document}><span>▤</span><div><strong>{document}</strong><small>Uploaded · review pending</small></div><span className="preview-status good">Received</span></div>)}
         </div>
         <div className="preview-review-actions">
           <button className="preview-row-action" onClick={() => updateReview(review.id, 'Approved')}>Approve KYC</button>
           <button className="preview-row-action secondary" onClick={() => updateReview(review.id, 'Information requested')}>Request information</button>
           <button className="preview-row-action danger" onClick={() => updateReview(review.id, 'Rejected')}>Reject submission</button>
         </div>
-        <p className="preview-demo-disclaimer">Demo action: this only changes the sample review status in this browser session.</p>
       </section>}
     </>
   }
@@ -193,7 +192,7 @@ function EmployeeBody({ section, customers, reviews, setReviews, transactions, s
       setNotice(`${item?.id ?? 'Transaction'} marked ${status.toLowerCase()}.`)
     }
     return <>
-      <div className="preview-module-heading"><div><h2>Transaction monitoring</h2><p>Review activity flagged by the demo risk rules.</p></div><span className="preview-alert-count">{openAlerts.length} need attention</span></div>
+      <div className="preview-module-heading"><div><h2>Transaction monitoring</h2><p>Review activity flagged by automated monitoring rules.</p></div><span className="preview-alert-count">{openAlerts.length} need attention</span></div>
       {notice && <p className="preview-action-notice" role="status">{notice}</p>}
       <PreviewTable
         headers={['REFERENCE', 'ALERT', 'ACCOUNT', 'AMOUNT', 'REVIEW STATUS', 'ACTION']}
@@ -220,10 +219,8 @@ function EmployeeBody({ section, customers, reviews, setReviews, transactions, s
           <div><span>Observed</span><strong>18 June 2026 · 10:05 AM</strong></div>
           <div><span>Review status</span><strong>{selectedTransaction.status}</strong></div>
         </div>
-        <label className="preview-note-field">Investigation note<textarea placeholder="Add an internal note for this demo review" rows="3" /></label>
-        <p className="preview-demo-disclaimer">This investigation panel is illustrative. It does not access or change a real transaction.</p>
+        <label className="preview-note-field">Investigation note<textarea placeholder="Add an internal note for this review" rows="3" /></label>
       </section>}
-      <p className="preview-demo-disclaimer">Risk alerts are illustrative sample data and do not represent a live fraud assessment.</p>
     </>
   }
 
@@ -259,13 +256,11 @@ function EmployeeBody({ section, customers, reviews, setReviews, transactions, s
         <div className="preview-profile-detail-grid">
           <div><span>Received</span><strong>{selectedRequest.received}</strong></div>
           <div><span>Status</span><strong>{selectedRequest.status}</strong></div>
-          <div><span>Request summary</span><strong>Customer request submitted through the demo portal.</strong></div>
+          <div><span>Request summary</span><strong>Customer request submitted through digital banking.</strong></div>
           <div><span>Required follow-up</span><strong>Review supporting details and confirm with customer.</strong></div>
         </div>
         <label className="preview-note-field">Staff note<textarea placeholder="Add an internal note for this request" rows="3" /></label>
-        <p className="preview-demo-disclaimer">Notes are for visual demonstration only and are not persisted.</p>
       </section>}
-      <p className="preview-demo-disclaimer">Request updates are local demo state only; no customer account data is changed.</p>
     </>
   }
   return <RoleOverview role="EMPLOYEE" />
@@ -305,7 +300,7 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
     }
     setUsers((current) => isNew ? [user, ...current] : current.map((item) => item.id === user.id ? user : item))
     logAdminEvent(isNew ? 'USER_CREATED' : 'USER_UPDATED', `${isNew ? 'Created' : 'Updated'} ${user.role.toLowerCase()} user ${user.name}`)
-    setNotice(`${user.name} ${isNew ? 'added' : 'updated'} in demo data.`)
+    setNotice(`${user.name} ${isNew ? 'added' : 'updated'}.`)
     setEditingUser(null)
   }
 
@@ -319,16 +314,16 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
   if (section === 'users') {
     const filteredUsers = users.filter((user) => [user.id, user.name, user.email, user.role, user.status].some((value) => value.toLowerCase().includes(normalizedQuery)))
     return <>
-      <div className="preview-module-heading"><div><h2>User directory</h2><p>Manage sample customer, employee, and administrator access.</p></div><button className="portal-button portal-button-primary" onClick={() => openUserForm()}>＋ Add user</button></div>
+      <div className="preview-module-heading"><div><h2>User directory</h2><p>Manage customer, employee, and administrator access.</p></div><button className="portal-button portal-button-primary" onClick={() => openUserForm()}>＋ Add user</button></div>
       {notice && <p className="preview-action-notice" role="status">{notice}</p>}
       <label className="preview-search-field"><span>⌕</span><input aria-label="Search users" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name, email, role or user ID" /></label>
       {editingUser && <form className="preview-editor-card" onSubmit={saveUser}>
-        <div className="preview-module-heading"><div><h3>{editingUser === 'new' ? 'Add user' : 'Edit user'}</h3><p>Changes affect this browser session only.</p></div><button type="button" className="preview-row-action quiet" onClick={() => setEditingUser(null)}>Cancel</button></div>
+        <div className="preview-module-heading"><div><h3>{editingUser === 'new' ? 'Add user' : 'Edit user'}</h3><p>Update account access and role assignments.</p></div><button type="button" className="preview-row-action quiet" onClick={() => setEditingUser(null)}>Cancel</button></div>
         <div className="preview-editor-fields">
           <label>Name<input required minLength="2" value={userForm.name} onChange={(event) => setUserForm((current) => ({ ...current, name: event.target.value }))} /></label>
           <label>Email<input type="email" required value={userForm.email} onChange={(event) => setUserForm((current) => ({ ...current, email: event.target.value }))} /></label>
           <label>Role<select value={userForm.role} onChange={(event) => setUserForm((current) => ({ ...current, role: event.target.value }))}><option>Customer</option><option>Employee</option><option>Admin</option></select></label>
-          <button className="portal-button portal-button-primary" type="submit">{editingUser === 'new' ? 'Add demo user' : 'Save changes'}</button>
+          <button className="portal-button portal-button-primary" type="submit">{editingUser === 'new' ? 'Add user' : 'Save changes'}</button>
         </div>
       </form>}
       {filteredUsers.length
@@ -338,7 +333,6 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
           <div className="preview-inline-actions"><button className="preview-row-action quiet" onClick={() => openUserForm(user)}>Edit</button><button className={`preview-row-action ${user.status === 'Active' ? 'danger' : ''}`} onClick={() => toggleUser(user)}>{user.status === 'Active' ? 'Disable' : 'Enable'}</button></div>,
         ])} />
         : <div className="preview-empty-state"><strong>No matching users</strong><span>Change the search terms and try again.</span></div>}
-      <p className="preview-demo-disclaimer">User administration is mock-only. No account access or roles are changed on a server.</p>
     </>
   }
 
@@ -348,10 +342,10 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
       const status = account.status === 'Active' ? 'Frozen' : 'Active'
       setAccounts((current) => current.map((item) => item.number === account.number ? { ...item, status } : item))
       logAdminEvent(status === 'Frozen' ? 'ACCOUNT_FROZEN' : 'ACCOUNT_UNFROZEN', `${status === 'Frozen' ? 'Froze' : 'Unfroze'} account ${account.number}`)
-      setNotice(`${account.number} is now ${status.toLowerCase()} in demo data.`)
+      setNotice(`${account.number} is now ${status.toLowerCase()}.`)
     }
     return <>
-      <div className="preview-module-heading"><div><h2>All accounts</h2><p>Search the sample account portfolio and manage operational status.</p></div></div>
+      <div className="preview-module-heading"><div><h2>All accounts</h2><p>Search the account portfolio and manage operational status.</p></div></div>
       {notice && <p className="preview-action-notice" role="status">{notice}</p>}
       <label className="preview-search-field"><span>⌕</span><input aria-label="Search accounts" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search account, customer, type or status" /></label>
       <PreviewTable headers={['ACCOUNT', 'CUSTOMER', 'TYPE', 'BALANCE', 'STATUS', 'ACTION']} rows={filteredAccounts.map((account) => [
@@ -359,17 +353,15 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
         <span className={`preview-status ${account.status === 'Active' ? 'good' : 'pending'}`}>{account.status}</span>,
         <button className={`preview-row-action ${account.status === 'Active' ? 'danger' : ''}`} onClick={() => toggleAccount(account)}>{account.status === 'Active' ? 'Freeze' : 'Unfreeze'}</button>,
       ])} />
-      <p className="preview-demo-disclaimer">Freeze and unfreeze buttons only update local sample state. No account is actually restricted.</p>
     </>
   }
 
   if (section === 'transactions') {
     const filtered = adminTransactions.filter((row) => row.join(' ').toLowerCase().includes(normalizedQuery))
     return <>
-      <div className="preview-module-heading"><div><h2>Transaction activity</h2><p>Recent sample activity across the BankSphere network.</p></div><button className="portal-button portal-button-quiet" onClick={() => downloadCsv('banksphere-demo-transactions.csv', [['Reference', 'Customer', 'Type', 'Amount', 'Status'], ...filtered])}>↓ Export CSV</button></div>
+      <div className="preview-module-heading"><div><h2>Transaction activity</h2><p>Recent activity across the BankSphere network.</p></div><button className="portal-button portal-button-quiet" onClick={() => downloadCsv('banksphere-transactions.csv', [['Reference', 'Customer', 'Type', 'Amount', 'Status'], ...filtered])}>↓ Export CSV</button></div>
       <label className="preview-search-field"><span>⌕</span><input aria-label="Search transactions" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search reference, customer, type or status" /></label>
       <PreviewTable headers={['REFERENCE', 'CUSTOMER', 'TYPE', 'AMOUNT', 'STATUS']} rows={filtered} statusColumn={4} />
-      <p className="preview-demo-disclaimer">Transaction data is illustrative; CSV export contains sample rows only.</p>
     </>
   }
 
@@ -380,13 +372,12 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
       [event.actor, event.details, event.ip, event.event].some((value) => value.toLowerCase().includes(normalizedQuery))
     )
     return <>
-      <div className="preview-module-heading"><div><h2>System audit trail</h2><p>Filter and export recent demo security and operations events.</p></div><button className="portal-button portal-button-quiet" onClick={() => downloadCsv('banksphere-demo-audit.csv', [['TIME', 'EVENT', 'ACTOR', 'IP ADDRESS', 'DETAILS'], ...filtered.map((event) => [event.time, event.event, event.actor, event.ip, event.details])])}>↓ Export CSV</button></div>
+      <div className="preview-module-heading"><div><h2>System audit trail</h2><p>Filter and export recent security and operations events.</p></div><button className="portal-button portal-button-quiet" onClick={() => downloadCsv('banksphere-audit.csv', [['TIME', 'EVENT', 'ACTOR', 'IP ADDRESS', 'DETAILS'], ...filtered.map((event) => [event.time, event.event, event.actor, event.ip, event.details])])}>↓ Export CSV</button></div>
       <div className="preview-filter-row">
         <label className="preview-search-field"><span>⌕</span><input aria-label="Search audit events" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search actor, details or IP" /></label>
         <label className="preview-event-filter">Event type<select value={eventFilter} onChange={(event) => setEventFilter(event.target.value)}><option>All events</option>{eventTypes.map((event) => <option key={event}>{event}</option>)}</select></label>
       </div>
       <PreviewTable headers={['TIME', 'EVENT', 'ACTOR', 'IP ADDRESS', 'DETAILS']} rows={filtered.map((event) => [event.time, event.event, event.actor, event.ip, event.details])} />
-      <p className="preview-demo-disclaimer">{filtered.length} sample event{filtered.length === 1 ? '' : 's'} shown. New mock admin actions add entries to this session's trail.</p>
     </>
   }
 
@@ -399,11 +390,11 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
     function saveSetting(key) {
       setSettings((current) => ({ ...current, [key]: settingDraft }))
       logAdminEvent('POLICY_UPDATED', `Updated ${settingsData.find((item) => item.key === key)?.title} to ${settingDraft}`)
-      setNotice('Policy value updated in demo data.')
+      setNotice('Policy value updated.')
       setEditingSetting(null)
     }
     return <>
-      <div className="preview-module-heading"><div><h2>System settings</h2><p>Configure sample transaction controls and customer policies.</p></div></div>
+      <div className="preview-module-heading"><div><h2>System settings</h2><p>Configure transaction controls and customer policies.</p></div></div>
       {notice && <p className="preview-action-notice" role="status">{notice}</p>}
       <div className="preview-settings-grid">{settingsData.map((item) => (
         <article key={item.key}>
@@ -417,7 +408,6 @@ function AdminBody({ section, users, setUsers, accounts, setAccounts, settings, 
             : <button className="portal-button portal-button-quiet" onClick={() => { setEditingSetting(item.key); setSettingDraft(String(settings[item.key])); setNotice('') }}>Edit policy</button>}
         </article>
       ))}</div>
-      <p className="preview-demo-disclaimer">Policy controls only update local preview state and do not affect real banking operations.</p>
     </>
   }
 
@@ -440,7 +430,7 @@ function NotificationBody({ role, notifications, setNotifications }) {
 
   return <>
     <div className="preview-module-heading">
-      <div><h2>Notifications inbox</h2><p>Demo alerts and updates for the {role.toLowerCase()} workspace.</p></div>
+      <div><h2>Notifications inbox</h2><p>Alerts and updates for the {role.toLowerCase()} workspace.</p></div>
       <button className="portal-button portal-button-quiet" disabled={!unreadCount} onClick={markAllRead}>Mark all as read</button>
     </div>
     <div className="preview-notification-toolbar">
@@ -454,9 +444,8 @@ function NotificationBody({ role, notifications, setNotifications }) {
           <div className="preview-notification-copy"><div><strong>{item.title}</strong><span className="preview-notification-category">{item.category}</span></div><p>{item.detail}</p><small>{item.time}</small></div>
           <button className="preview-row-action quiet" onClick={() => toggleRead(item.id)}>{item.read ? 'Mark unread' : 'Mark read'}</button>
         </article>
-      )) : <div className="preview-empty-state"><strong>No notifications here</strong><span>Choose another filter to see more demo notifications.</span></div>}
+      )) : <div className="preview-empty-state"><strong>No notifications here</strong><span>Choose another filter to see more notifications.</span></div>}
     </div>
-    <p className="preview-demo-disclaimer">Notifications are static sample content; read states exist only for this browser session.</p>
   </>
 }
 
@@ -469,14 +458,13 @@ function RoleOverview({ role, audit = initialAuditEvents }) {
     <section className="portal-page-heading"><div><p className="portal-eyebrow">{isAdmin ? 'BANK-WIDE OPERATIONS' : 'STAFF WORKSPACE'}</p><h1>{isAdmin ? 'Good morning, Dev' : 'Good morning, Samira'}</h1><p className="portal-subtitle">{isAdmin ? 'Your BankSphere overview for today.' : 'Here’s your team’s work at a glance.'}</p></div><span className="preview-date-pill">● All systems operational</span></section>
     <section className="preview-metric-grid">{metrics.map(([label, value, foot, tone]) => <article className="preview-metric-card" key={label}><span className={`preview-metric-icon ${tone}`}>{tone === 'green' ? '↗' : tone === 'orange' ? '!' : tone === 'violet' ? '◇' : '▤'}</span><span className="preview-metric-label">{label}</span><strong>{value}</strong><small>{foot}</small></article>)}</section>
     <section className="preview-content-card"><div className="portal-section-heading"><div><h2>{isAdmin ? 'Recent system activity' : 'Needs your attention'}</h2><p>{isAdmin ? 'Latest events from across the bank.' : 'Prioritized items in your work queue.'}</p></div></div>{isAdmin ? <PreviewTable headers={['TIME', 'EVENT', 'ACTOR', 'IP ADDRESS', 'DETAILS']} rows={audit.slice(0, 3).map((event) => [event.time, event.event, event.actor, event.ip, event.details])} /> : <PreviewTable headers={['CUSTOMER', 'TASK', 'RECEIVED', 'PRIORITY', 'STATUS']} rows={ [['CU-10482 · Priya Sharma', 'Review identity documents', '10:18 AM', 'Normal', 'Awaiting review'], ['TXN-260618-084 · ••4821', 'Review large transfer', '10:05 AM', 'High', 'Needs review'], ['REQ-5018 · Priya Sharma', 'Address change request', '09:54 AM', 'Normal', 'Awaiting review']] } statusColumn={4} />}</section>
-    <section className="preview-content-card"><div className="portal-section-heading"><div><h2>{isAdmin ? 'Monthly transaction volume' : 'Quick access'}</h2><p>{isAdmin ? 'Illustrative daily volume for the current month.' : 'Jump into your most-used work areas.'}</p></div></div>{isAdmin ? <div className="preview-chart" aria-label="Demo monthly transaction volume"><div style={{ height: '36%' }} /><div style={{ height: '52%' }} /><div style={{ height: '44%' }} /><div style={{ height: '69%' }} /><div style={{ height: '55%' }} /><div style={{ height: '82%' }} /><div style={{ height: '64%' }} /><div style={{ height: '93%' }} /><div style={{ height: '73%' }} /><div style={{ height: '100%' }} /><div style={{ height: '79%' }} /><div style={{ height: '88%' }} /></div> : <div className="preview-shortcuts"><Link to="/preview/employee/customers">Search customers <span>→</span></Link><Link to="/preview/employee/verification">Review KYC <span>→</span></Link><Link to="/preview/employee/transactions">Monitor transactions <span>→</span></Link><Link to="/preview/employee/requests">Handle requests <span>→</span></Link></div>}</section>
+    <section className="preview-content-card"><div className="portal-section-heading"><div><h2>{isAdmin ? 'Monthly transaction volume' : 'Quick access'}</h2><p>{isAdmin ? 'Illustrative daily volume for the current month.' : 'Jump into your most-used work areas.'}</p></div></div>{isAdmin ? <div className="preview-chart" aria-label="Monthly transaction volume"><div style={{ height: '36%' }} /><div style={{ height: '52%' }} /><div style={{ height: '44%' }} /><div style={{ height: '69%' }} /><div style={{ height: '55%' }} /><div style={{ height: '82%' }} /><div style={{ height: '64%' }} /><div style={{ height: '93%' }} /><div style={{ height: '73%' }} /><div style={{ height: '100%' }} /><div style={{ height: '79%' }} /><div style={{ height: '88%' }} /></div> : <div className="preview-shortcuts"><Link to="/preview/employee/customers">Search customers <span>→</span></Link><Link to="/preview/employee/verification">Review KYC <span>→</span></Link><Link to="/preview/employee/transactions">Monitor transactions <span>→</span></Link><Link to="/preview/employee/requests">Handle requests <span>→</span></Link></div>}</section>
   </>
 }
 
 export default function PreviewRolePortal({ role }) {
   const isAdmin = role === 'ADMIN'
   const location = useLocation()
-  const navigate = useNavigate()
   const customers = employeeCustomers
   const [users, setUsers] = useState(adminUsers)
   const [accounts, setAccounts] = useState(initialAdminAccounts)
@@ -505,23 +493,22 @@ export default function PreviewRolePortal({ role }) {
   const initials = isAdmin ? 'DA' : 'SK'
 
   return <div className="portal preview-role-portal">
-    <aside className="portal-sidebar">
-      <Link className="portal-brand" to="/preview"><span className="portal-brand-mark">B</span><span>Bank<span>Sphere</span></span></Link>
+    <header className="portal-sidebar">
+      <Link className="portal-brand" to="/preview"><BankSphereLogo /></Link>
       <div className="portal-nav-label">{isAdmin ? 'ADMINISTRATION' : 'OPERATIONS'}</div>
-      <nav className="portal-nav" aria-label={`${role.toLowerCase()} demo navigation`}>
+      <nav className="portal-nav" aria-label={`${role.toLowerCase()} navigation`}>
         {sections.map((item) => <Link className={`portal-nav-link${item.key === active.key ? ' active' : ''}`} to={item.key === 'overview' ? base : `${base}/${item.key}`} key={item.key}>
           <span className="portal-nav-icon">{item.icon}</span>{item.label}{item.count && <span className="preview-nav-count">{item.count}</span>}
         </Link>)}
       </nav>
       <div className="portal-sidebar-bottom">
-        <Link className="portal-preview-link" to="/preview">← Switch demo portal</Link>
         <div className="portal-user"><div className="portal-avatar">{initials}</div><div className="portal-user-info"><strong>{isAdmin ? 'Dev Admin' : 'Samira Khan'}</strong><span>{isAdmin ? 'Bank administrator' : 'Bank employee'}</span></div></div>
       </div>
-    </aside>
+    </header>
     <div className="portal-main">
-      <header className="portal-topbar"><div className="portal-breadcrumb">BankSphere <span>/</span> {heading}</div><div className="portal-topbar-right"><span className="portal-demo-badge"><span /> Demo environment</span><button className="portal-topbar-link preview-switch-button" onClick={() => navigate('/preview')}>All portals</button><div className="portal-topbar-avatar">{initials}</div></div></header>
+      <header className="portal-topbar"><div className="portal-breadcrumb">BankSphere <span>/</span> {heading}</div><div className="portal-topbar-right"><div className="portal-topbar-avatar">{initials}</div></div></header>
       <main className="portal-content">
-        <div className="portal-demo-notice"><strong>Demo preview</strong><span>This {isAdmin ? 'admin' : 'employee'} portal uses sample operational data. Actions are visual only.</span></div>
+        <p className="portal-data-note">Information shown is illustrative. Updates do not affect real accounts or bank operations.</p>
         <div className="portal-page">
           {active.key === 'overview' ? <RoleOverview role={role} audit={audit} /> : active.key === 'notifications' ? <NotificationBody role={role} notifications={notifications} setNotifications={setNotifications} /> : isAdmin ? <AdminBody
             section={active.key}
@@ -545,7 +532,6 @@ export default function PreviewRolePortal({ role }) {
             requests={requests}
             setRequests={setRequests}
           />}
-          <p className="portal-footnote">Sample interface for frontend development. No backend requests are made in preview mode.</p>
         </div>
       </main>
     </div>

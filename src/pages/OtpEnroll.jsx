@@ -103,7 +103,7 @@ export default function OtpEnroll() {
           <p className="muted center">Cannot scan? Enter this key by hand:</p>
           <div className="key">{setup.secret.match(/.{1,4}/g).join(' ')}</div>
           <button className="link" onClick={saveToDemoAuthenticator}>
-            {demoSaved ? 'Saved to the in-app authenticator' : 'Also save to the in-app demo authenticator'}
+            {demoSaved ? 'Saved to the in-app authenticator' : 'Save setup key in this browser'}
           </button>
           <form onSubmit={confirm}>
             <p className="muted center">Then type the 6-digit code it shows:</p>

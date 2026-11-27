@@ -55,7 +55,6 @@ export default function CustomerTransactions() {
           </table>
         </div> : <div className="portal-empty-state"><span>⌕</span><h2>No matching transactions</h2><p>Try a different search or filter.</p><button className="portal-text-link" onClick={() => { setQuery(''); setCategory('All types'); changeAccount('all') }}>Clear filters</button></div>}
       </section>
-      <p className="portal-footnote">Transaction activity is sample data for this demo. Filters and CSV export operate in your browser.</p>
     </div>
   )
 }

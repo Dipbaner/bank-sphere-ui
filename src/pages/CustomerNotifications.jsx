@@ -3,8 +3,8 @@ import { useState } from 'react'
 const startingNotifications = [
   { id: 'CUS-801', title: 'Transfer completed', detail: 'Your transfer of ₹ 4,200.00 to Ananya Rao was completed.', time: 'Today, 10:42 AM', category: 'Transactions', read: false },
   { id: 'CUS-800', title: 'Salary credited', detail: '₹ 72,500.00 was credited to your Everyday savings account.', time: 'Yesterday, 09:30 AM', category: 'Accounts', read: false },
-  { id: 'CUS-799', title: 'New sign-in detected', detail: 'A sign-in to your demo account was verified with MFA.', time: '18 Jun 2026, 08:14 PM', category: 'Security', read: true },
-  { id: 'CUS-798', title: 'Statement ready', detail: 'Your monthly account statement is ready to preview.', time: '16 Jun 2026, 11:05 AM', category: 'Accounts', read: true },
+  { id: 'CUS-799', title: 'New sign-in detected', detail: 'A sign-in to your account was verified with MFA.', time: '18 Jun 2026, 08:14 PM', category: 'Security', read: true },
+  { id: 'CUS-798', title: 'Statement ready', detail: 'Your monthly account statement is available.', time: '16 Jun 2026, 11:05 AM', category: 'Accounts', read: true },
 ]
 
 export default function CustomerNotifications() {
@@ -56,10 +56,9 @@ export default function CustomerNotifications() {
               <button className="portal-small-button" onClick={() => toggleRead(item.id)}>{item.read ? 'Mark unread' : 'Mark read'}</button>
             </article>
           )) : (
-            <div className="portal-empty-state"><span>✓</span><h2>No notifications here</h2><p>Choose another filter to see your sample alerts.</p></div>
+            <div className="portal-empty-state"><span>✓</span><h2>No notifications here</h2><p>Choose another filter to see more notifications.</p></div>
           )}
         </div>
-        <p className="portal-notification-disclaimer">Sample notifications only. Read status is stored in memory and resets when you leave this preview.</p>
       </section>
     </div>
   )
